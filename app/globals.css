@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #04111f;
+  --background-soft: #09172b;
+  --background-panel: rgba(9, 18, 35, 0.84);
+  --background-panel-strong: rgba(5, 11, 23, 0.96);
+  --background-panel-light: rgba(247, 243, 234, 0.98);
+  --border: rgba(168, 183, 213, 0.14);
+  --border-strong: rgba(242, 205, 142, 0.3);
+  --text: #f6f2e9;
+  --text-muted: #afbed8;
+  --text-dark: #16253f;
+  --text-dark-muted: #5d6a83;
+  --gold: #d8a551;
+  --gold-soft: #f2cd8e;
+  --navy: #12305d;
+  --red-soft: #cf5d6f;
+  --shadow-lg: 0 30px 90px rgba(4, 8, 18, 0.34);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(33, 73, 149, 0.28), transparent 30%),
+    radial-gradient(circle at 18% 18%, rgba(216, 165, 81, 0.14), transparent 22%),
+    radial-gradient(circle at 82% 0%, rgba(207, 93, 111, 0.1), transparent 18%),
+    linear-gradient(180deg, #04111f 0%, #08172d 42%, #030b14 100%);
+  color: var(--text);
+  font-family: "Aptos", "Avenir Next", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(circle at center, black 34%, transparent 92%);
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(242, 205, 142, 0.34);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(242, 205, 142, 0.9);
+  outline-offset: 3px;
+}
+
+.display-font {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.page-shell {
+  width: min(90rem, calc(100% - 1.5rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    width: min(90rem, calc(100% - 3rem));
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(242, 205, 142, 0.95), transparent);
+}
+
+.prose-copy {
+  color: var(--text-muted);
+  line-height: 1.78;
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
